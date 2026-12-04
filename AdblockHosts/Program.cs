@@ -23,6 +23,11 @@ Console.WriteLine("3. Steven Black's unified hosts (ads, malware)");
 Console.WriteLine("4. Mullvad (ads, trackers, malware) + Steven Black's unified hosts list (ads, malware)");
 Console.WriteLine("5. Mullvad (ads, trackers, malware) + Steven Black's unified hosts list (ads, malware, fakenews, gambling)");
 Console.WriteLine("6. Mullvad (ads, trackers, malware) + Steven Black's unified hosts list (ads, malware, fakenews, gambling) + NoTrack (tracker, malware)");
+Console.WriteLine("7. HaGeZi Light");
+Console.WriteLine("8. HaGeZi Normal");
+Console.WriteLine("9. HaGeZi Pro");
+Console.WriteLine("0. HaGeZi Pro++");
+Console.WriteLine("a. HaGeZi Ultimate");
 Console.WriteLine("_. Customise");
 Console.Write("Select source: ");
 var opt = Console.ReadLine();
@@ -68,6 +73,66 @@ async Task MullvadSocial()
     domains = await new HttpClient().GetStringAsync("https://github.com/mullvad/dns-blocklists/raw/main/output/doh/doh_social.txt");
     domainList = [.. domains.Split("\n")];
     AppendRecords(domainList);
+}
+
+async Task HaGeZiLight()
+{
+    var trimmedDomains = new List<string>();
+    Console.WriteLine("Get HaGeZi Normal.");
+    domains = await new HttpClient().GetStringAsync("https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/light-onlydomains.txt");
+    domainList = [.. domains.Split("\n")];
+    foreach (var domain in domainList)
+        if (domain.Length > 0 && domain.Substring(0, 1) != "#")
+            trimmedDomains.Add(domain);
+    AppendRecords(trimmedDomains);
+}
+
+async Task HaGeZi()
+{
+    var trimmedDomains = new List<string>();
+    Console.WriteLine("Get HaGeZi Normal.");
+    domains = await new HttpClient().GetStringAsync("https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/multi-onlydomains.txt");
+    domainList = [.. domains.Split("\n")];
+    foreach (var domain in domainList)
+        if (domain.Length > 0 && domain.Substring(0, 1) != "#")
+            trimmedDomains.Add(domain);
+    AppendRecords(trimmedDomains);
+}
+
+async Task HaGeZiPro()
+{
+    var trimmedDomains = new List<string>();
+    Console.WriteLine("Get HaGeZi Normal.");
+    domains = await new HttpClient().GetStringAsync("https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro-onlydomains.txt");
+    domainList = [.. domains.Split("\n")];
+    foreach (var domain in domainList)
+        if (domain.Length > 0 && domain.Substring(0, 1) != "#")
+            trimmedDomains.Add(domain);
+    AppendRecords(trimmedDomains);
+}
+
+async Task HaGeZiProPlus()
+{
+    var trimmedDomains = new List<string>();
+    Console.WriteLine("Get HaGeZi Normal.");
+    domains = await new HttpClient().GetStringAsync("https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/pro.plus-onlydomains.txt");
+    domainList = [.. domains.Split("\n")];
+    foreach (var domain in domainList)
+        if (domain.Length > 0 && domain.Substring(0, 1) != "#")
+            trimmedDomains.Add(domain);
+    AppendRecords(trimmedDomains);
+}
+
+async Task HaGeZiUltimate()
+{
+    var trimmedDomains = new List<string>();
+    Console.WriteLine("Get HaGeZi Normal.");
+    domains = await new HttpClient().GetStringAsync("https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/ultimate-onlydomains.txt");
+    domainList = [.. domains.Split("\n")];
+    foreach (var domain in domainList)
+        if (domain.Length > 0 && domain.Substring(0, 1) != "#")
+            trimmedDomains.Add(domain);
+    AppendRecords(trimmedDomains);
 }
 
 async Task SteveBlack()
@@ -327,6 +392,21 @@ switch (opt)
         await NoTrackTracker();
         Console.WriteLine();
         await NoTrackMalware();
+        break;
+    case "7":
+        await HaGeZiLight();
+        break;
+    case "8":
+        await HaGeZi();
+        break;
+    case "9":
+        await HaGeZiPro();
+        break;
+    case "0":
+        await HaGeZiProPlus();
+        break;
+    case "a":
+        await HaGeZiUltimate();
         break;
     default:
         Console.WriteLine("Customise sources:");
